@@ -1,0 +1,25 @@
+2025/10/07-08:07:21.566 575c Reusing MANIFEST D:\BIBLIOTECAS\Escritorio2\proyectosIndependiente\grupoai\whatsapp-web.js\session_data\session-grupoia\Default\IndexedDB\https_web.whatsapp.com_0.indexeddb.leveldb/MANIFEST-000001
+2025/10/07-08:07:21.567 575c Recovering log #838
+2025/10/07-08:07:21.613 575c Reusing old log D:\BIBLIOTECAS\Escritorio2\proyectosIndependiente\grupoai\whatsapp-web.js\session_data\session-grupoia\Default\IndexedDB\https_web.whatsapp.com_0.indexeddb.leveldb/000838.log 
+2025/10/07-08:07:23.365 4a20 Level-0 table #849: started
+2025/10/07-08:07:23.428 4a20 Level-0 table #849: 295013 bytes OK
+2025/10/07-08:07:23.454 4a20 Delete type=0 #838
+2025/10/07-08:07:23.454 4a20 Manual compaction at level-0 from '\x00i\x00\x00\x00' @ 72057594037927935 : 1 .. '\x00j\x00\x00\x00' @ 0 : 0; will stop at (end)
+2025/10/07-08:07:25.419 3044 Compacting 1@1 + 7@2 files
+2025/10/07-08:07:25.562 3044 Generated table #850@1: 86146 keys, 2235921 bytes
+2025/10/07-08:07:25.713 3044 Generated table #851@1: 97245 keys, 2249053 bytes
+2025/10/07-08:07:25.895 3044 Generated table #852@1: 96818 keys, 2276427 bytes
+2025/10/07-08:07:25.989 3044 Generated table #853@1: 16052 keys, 2253760 bytes
+2025/10/07-08:07:26.083 3044 Generated table #854@1: 25954 keys, 2186640 bytes
+2025/10/07-08:07:26.200 3044 Generated table #855@1: 56152 keys, 2192932 bytes
+2025/10/07-08:07:26.338 3044 Generated table #856@1: 103596 keys, 2064168 bytes
+2025/10/07-08:07:26.338 3044 Compacted 1@1 + 7@2 files => 15458901 bytes
+2025/10/07-08:07:26.519 3044 compacted to: files[ 0 0 7 0 0 0 0 ]
+2025/10/07-08:07:26.519 3044 Delete type=2 #840
+2025/10/07-08:07:26.519 3044 Delete type=2 #841
+2025/10/07-08:07:26.519 3044 Delete type=2 #842
+2025/10/07-08:07:26.519 3044 Delete type=2 #843
+2025/10/07-08:07:26.519 3044 Delete type=2 #844
+2025/10/07-08:07:26.519 3044 Delete type=2 #845
+2025/10/07-08:07:26.519 3044 Delete type=2 #846
+2025/10/07-08:07:26.519 3044 Delete type=2 #849
