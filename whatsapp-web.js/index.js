@@ -796,10 +796,10 @@ async function handleOpcionPagoPSE(user, opcion) {
         mensajeParcial += `🔗 *LINK DE PAGO PARCIAL:*\n${linkPagoParcial}\n\n`;
         mensajeParcial += `_Haz clic en el link para realizar tu pago parcial._`;
         
-        await client.sendMessage(user, mensajeParcial);
-        // NO limpiar estado aquí para permitir más interacciones
-        
-    } else if (opcion === '3') {
+            await client.sendMessage(user, mensajeParcial);     
+            // NO limpiar estado aquí para permitir más interacciones
+            
+        } else if (opcion === '3') {
         console.log('🔍 DEBUG: Opción 3 seleccionada - Volver al menú');
         userState[user] = {};
         showMainMenu(user);
@@ -1387,10 +1387,10 @@ client.on('message', async (msg) => {
                 // 2. Validación (ejemplo: mínimo 7 dígitos para un número colombiano)
                 if (/^\d{7,15}$/.test(contactoLimpiado)) {
                     userState[user].data.contacto = contactoLimpiado;
-                    userState[user].step = 'traslado_redes_direccion';
+                    userState[user].step = 'traslado_redes_cedula'; // CORREGIDO: Ahora pide cédula
                     await client.sendMessage(user, 
                         '✅ Número de contacto registrado correctamente.\n\n' +
-                        'Por último, ingresa el número de cédula del titular:');
+                        'Ahora, ingresa el número de cédula del titular:');
                 } else {
                     await client.sendMessage(user, 
                         '❌ Número de contacto inválido. Requisitos:\n' +
@@ -1402,45 +1402,17 @@ client.on('message', async (msg) => {
                 break;
             }
 
-            case 'traslado_redes_direccion':
-                userState[user].data.direccion = message;
-                userState[user].step = 'traslado_redes_cedula';
-                client.sendMessage(user, 'Por último, indica la dirección a donde se realizará el traslado:');
-                break;
-
-            case 'traslado_redes_cedula': {
+            case 'traslado_redes_cedula': { // CORREGIDO: Ahora viene después del contacto
                 // 1. Limpieza y validación de cédula
                 const cedulaLimpia = message.replace(/\D/g, '');
                 
                 if (/^\d{6,10}$/.test(cedulaLimpia)) {
                     userState[user].data.cedula = cedulaLimpia;
-                    
-                    // 2. Generación de ticket (solo si la cédula es válida)
-                    const ticketTR = generateTicket('TR');
-                    const jiraTicketKeyTR = await createJiraTicket(
-                        `Traslado de Redes - ${ticketTR}`,
-                        `Nombre: ${userState[user].data.nombre}\nContacto: ${userState[user].data.contacto}\nDirección: ${userState[user].data.direccion}\nCédula: ${cedulaLimpia}`,
-                        'GRUP',
-                        'Task'
-                    );
-
-                    // 3. Respuesta al usuario
-                    if (jiraTicketKeyTR) {
-                        await client.sendMessage(user, 
-                            `✅ Solicitud registrada\n\n` +
-                            `Gracias por proporcionar los datos. Hemos registrado tu solicitud de traslado de redes con:\n` +
-                            `📋 Ticket: ${ticketTR}\n` +
-                            `🆔 Cédula: ${cedulaLimpia}\n\n` +
-                            `Pronto nos contactaremos contigo.`);
-                    } else {
-                        await client.sendMessage(user, '❌ Error al registrar tu solicitud. Por favor, intenta nuevamente más tarde.');
-                    }
-                    
-                    // 4. Reset del estado
-                    userState[user] = { step: 'main_menu', data: {} };
-                    
+                    userState[user].step = 'traslado_redes_direccion'; // CORREGIDO: Ahora pide dirección
+                    await client.sendMessage(user, 
+                        '✅ Cédula registrada correctamente.\n\n' +
+                        'Por último, indica la dirección a donde se realizará el traslado:');
                 } else {
-                    // Mensaje de error de validación
                     await client.sendMessage(user, 
                         '❌ Cédula inválida. Requisitos:\n' +
                         '• Solo números (6-10 dígitos)\n' +
@@ -1450,6 +1422,37 @@ client.on('message', async (msg) => {
                 }
                 break;
             }
+
+            case 'traslado_redes_direccion': // CORREGIDO: Ahora es el último paso
+                userState[user].data.direccion = message;
+                
+                // 2. Generación de ticket (solo si todos los datos están completos)
+                const ticketTR = generateTicket('TR');
+                const jiraTicketKeyTR = await createJiraTicket(
+                    `Traslado de Redes - ${ticketTR}`,
+                    `Nombre: ${userState[user].data.nombre}\nContacto: ${userState[user].data.contacto}\nCédula: ${userState[user].data.cedula}\nDirección: ${userState[user].data.direccion}`,
+                    'GRUP',
+                    'Task'
+                );
+
+                // 3. Respuesta al usuario
+                if (jiraTicketKeyTR) {
+                    await client.sendMessage(user, 
+                        `✅ Solicitud registrada\n\n` +
+                        `Gracias por proporcionar los datos. Hemos registrado tu solicitud de traslado de redes con:\n` +
+                        `📋 Ticket: ${ticketTR}\n` +
+                        `👤 Nombre: ${userState[user].data.nombre}\n` +
+                        `📞 Contacto: ${userState[user].data.contacto}\n` +
+                        `🆔 Cédula: ${userState[user].data.cedula}\n` +
+                        `📍 Dirección: ${userState[user].data.direccion}\n\n` +
+                        `Pronto nos contactaremos contigo.`);
+                } else {
+                    await client.sendMessage(user, '❌ Error al registrar tu solicitud. Por favor, intenta nuevamente más tarde.');
+                }
+                
+                // 4. Reset del estado
+                userState[user] = { step: 'main_menu', data: {} };
+                break;
 
             case 'soporte_tecnico_nombre':
                 userState[user].data.nombre = message;
