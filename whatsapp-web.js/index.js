@@ -400,10 +400,10 @@ function showMainMenu(user) {
 ¡Hola! 👋 Soy Sara, tu chatbot de atención de GRUPOIA.
 Estoy aquí para ayudarte de forma rápida y eficiente con cualquier consulta o gestión que necesites. ¿En qué puedo asistirte hoy?
 
-1. Quiero adquirir un nuevo servicio 🛜
-2. Servicios técnicos 👷‍♂️
-3. Cambio de contraseña 🔑
-4. Cuentas y Reportes de Pago 😃
+1 Quiero adquirir un nuevo servicio 🛜
+2 Servicios técnicos 👷‍♂️
+3 Cambio de contraseña 🔑
+4 Cuentas y Reportes de Pago 😃
 
 *Si quieres regresar al menú principal, solamente debes enviar la palabra menu*
 
@@ -421,8 +421,9 @@ function showPagosMenu(user) {
     const menu = `
 Selecciona una opción de pagos:
 
-1. Consultar factura y pagar por PSE
-2. Pago por corresponsal bancario
+0 Menú principal
+1 Consultar factura y pagar por PSE
+2 Pago por corresponsal bancario
 
 Responde con el número de la opción que necesitas.`;
 
@@ -446,10 +447,10 @@ function iniciarConsultaFactura(user) {
 
 Primero, selecciona tu tipo de identificación:
 
-1. Cédula de Ciudadanía
-2. Cédula de Extranjería
-3. NIT
-4. Pasaporte
+1 Cédula de Ciudadanía
+2 Cédula de Extranjería
+3 NIT
+4 Pasaporte
 
 Responde con el número correspondiente.`;
 
@@ -814,14 +815,14 @@ function showZonasPago(user, esRegistro = false) {
     const menu = `
 Selecciona tu zona:
 
-1. Ataco
-2. Rioblanco
-3. Planadas
-4. Chaparral
-5. Ortega
-6. Coyaima
-7. Espinal
-8. Ibagué
+1 Ataco
+2 Rioblanco
+3 Planadas
+4 Chaparral
+5 Ortega
+6 Coyaima
+7 Espinal
+8 Ibagué
 
 Responde con el número de la opción que corresponde.`;
     
@@ -920,8 +921,9 @@ async function handleInstalacionServicios(user) {
     const message = `
 ¿En qué zona se encuentra?
 
-1. Zona urbana
-2. Zona rural
+0 Menú principal
+1 Zona urbana
+2 Zona rural
 
 Responde con el número de la opción que corresponde.`;
     client.sendMessage(user, message);
@@ -936,8 +938,9 @@ async function handleServiciosTecnicos(user) {
     const message = `
 ¿Qué servicio técnico necesitas?
 
-1. Traslado de redes
-2. Servicio técnico
+0 Menú principal
+1 Traslado de redes
+2 Servicio técnico
 
 Responde con el número de la opción que necesitas.`;
     client.sendMessage(user, message);
@@ -1004,7 +1007,7 @@ client.on('message', async (msg) => {
         resetInactivityTimer(user);
 
         // Comando "menu"
-        if (message.toLowerCase() === 'menu' || message.toLowerCase() === 'menú') {
+        if (message.toLowerCase() === 'menu' || message.toLowerCase() === 'menú' || message === '0') {
             userState[user].step = 'main_menu';
             userState[user].data = {};
             await showMainMenu(user);
@@ -1023,7 +1026,7 @@ client.on('message', async (msg) => {
 
         // Validar entrada inicial en main_menu
         if (userState[user].step === 'main_menu' && !['1', '2', '3', '4'].includes(message)) {
-            await client.sendMessage(user, 'Opción no válida. Por favor, responde con el número de la opción que necesitas. Recuerda que en cualquier momento puedes enviar la palabra *menú*, para que te redirija al menú principal.');
+            await client.sendMessage(user, 'Opción no válida. Por favor, responde con el número de la opción que necesitas. Recuerda que en cualquier momento puedes enviar el número *0*, para que te redirija al menú principal.');
             await showMainMenu(user);
             return;
         }
@@ -1492,14 +1495,14 @@ client.on('message', async (msg) => {
                     await client.sendMessage(user, 
                         '✅ Cédula registrada correctamente.\n\n' +
                         'Ahora, selecciona tu zona:\n\n' +
-                        '1: Ataco\n' +
-                        '2: Rioblanco\n' +
-                        '3: Planadas\n' +
-                        '4: Chaparral\n' +
-                        '5: Ortega\n' +
-                        '6: Coyaima\n' +
-                        '7: Espinal\n' +
-                        '8: Ibagué\n\n' +
+                        '1 Ataco\n' +
+                        '2 Rioblanco\n' +
+                        '3 Planadas\n' +
+                        '4 Chaparral\n' +
+                        '5 Ortega\n' +
+                        '6 Coyaima\n' +
+                        '7 Espinal\n' +
+                        '8 Ibagué\n\n' +
                         'Responde con el número de tu zona:');
                 } else {
                     await client.sendMessage(user, 
